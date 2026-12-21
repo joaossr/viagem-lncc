@@ -27,4 +27,4 @@ h1 span{color:var(--sky)}.hero p{line-height:1.6}
 @media(max-width:620px){.grid,.cursos{grid-template-columns:1fr}.card{padding:22px}.hero .in{padding:36px 18px 80px}.hero p{font-size:15px}main{padding:0 12px}input,select{font-size:16px}}
 
 .hero-admin{min-height:220px}.hero-admin .in{padding:40px 20px 100px}
-@media(max-width:620px){.hero{background:linear-gradient(180deg,rgba(16,36,56,.88),rgba(16,36,56,.92)),url("lncc.jpg") center 85%/cover,#102438}}
+@media(max-width:620px){.hero{background:linear-gradient(180deg,rgba(16,36,56,.88),rgba(16,36,56,.92)),url("lncc.jpg") 68% 92%/auto 190%,#102438}}
