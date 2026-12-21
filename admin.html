@@ -19,7 +19,7 @@
     <div style="display:flex;gap:10px"><button id="csv">⬇ Exportar planilha</button><button class="ghost" id="sair">Sair</button></div></div>
   <div class="stats" id="stats"></div>
   <input id="busca" placeholder="Buscar por nome, matrícula ou CPF…" style="margin-bottom:14px">
-  <div class="tbl"><table><thead><tr><th>Nome</th><th>Matrícula</th><th>Curso</th><th>CPF</th><th>Banco</th><th>Agência</th><th>Conta</th><th>Tipo</th><th>PIX</th><th>Data</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>Nº</th><th>Nome</th><th>Matrícula</th><th>Curso</th><th>CPF</th><th>Banco</th><th>Agência</th><th>Conta</th><th>Tipo</th><th>PIX</th><th>Data</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></main>
 <script src="supabase.js"></script><script src="config.js"></script>
 <script>
@@ -39,16 +39,16 @@ async function abrir(){
   const { data, error } = await sb.from('inscricoes').select('*').order('criado_em');
   const { data: adm } = await sb.from('admins').select('email');
   if (error || !adm || !adm.length) { await sb.auth.signOut(); $('login').style.display=''; return msg('Esta conta não tem acesso.'); }
-  dados = data; $('login').style.display='none'; $('painel').style.display=''; render(); }
+  dados = data.map((d,i)=>({...d, n:i+1})); $('login').style.display='none'; $('painel').style.display=''; render(); }
 function render(){
   const q = $('busca').value.toLowerCase().replace(/[.\-]/g,'');
-  const lista = dados.filter(d => !q || (d.nome+' '+d.matricula+' '+d.cpf).toLowerCase().includes(q));
+  const lista = dados.filter(d => !q || (d.n+' '+d.nome+' '+d.matricula+' '+d.cpf).toLowerCase().includes(q));
   const n = c => dados.filter(d=>d.curso===c).length;
   $('stats').innerHTML = [['Total',dados.length],['Eng. Computação',n('Engenharia da Computação')],['Eng. Elétrica',n('Engenharia Elétrica')],['BCET',n('BCET')]].map(([a,b])=>`<div class="stat">${a}<b>${b}</b></div>`).join('');
-  $('tb').innerHTML = lista.map(d => `<tr><td>${esc(d.nome)}</td><td>${esc(d.matricula)}</td><td>${esc(d.curso)}</td><td>${fmtCpf(d.cpf)}</td><td>${esc(d.banco)}</td><td>${esc(d.agencia)}</td><td>${esc(d.conta)}</td><td>${esc(d.tipo_conta)}</td><td>${esc(d.pix)}</td><td>${new Date(d.criado_em).toLocaleString('pt-BR')}</td></tr>`).join('') || '<tr><td colspan="10" style="text-align:center;color:var(--muted)">Nenhuma inscrição ainda.</td></tr>'; }
+  $('tb').innerHTML = lista.map(d => `<tr><td><b>${d.n}</b></td><td>${esc(d.nome)}</td><td>${esc(d.matricula)}</td><td>${esc(d.curso)}</td><td>${fmtCpf(d.cpf)}</td><td>${esc(d.banco)}</td><td>${esc(d.agencia)}</td><td>${esc(d.conta)}</td><td>${esc(d.tipo_conta)}</td><td>${esc(d.pix)}</td><td>${new Date(d.criado_em).toLocaleString('pt-BR')}</td></tr>`).join('') || '<tr><td colspan="11" style="text-align:center;color:var(--muted)">Nenhuma inscrição ainda.</td></tr>'; }
 $('busca').oninput = render;
 $('csv').onclick = () => {
-  const cols = [['Nome','nome'],['Matrícula','matricula'],['Curso','curso'],['CPF','cpf'],['Banco','banco'],['Agência','agencia'],['Conta','conta'],['Tipo de conta','tipo_conta'],['PIX','pix'],['Data','criado_em']];
+  const cols = [['Nº','n'],['Nome','nome'],['Matrícula','matricula'],['Curso','curso'],['CPF','cpf'],['Banco','banco'],['Agência','agencia'],['Conta','conta'],['Tipo de conta','tipo_conta'],['PIX','pix'],['Data','criado_em']];
   const cel = v => { v=String(v??''); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
   const linhas = [cols.map(c=>cel(c[0])).join(';'), ...dados.map(d => cols.map(([,k]) => cel(k==='cpf'?fmtCpf(d.cpf):k==='criado_em'?new Date(d.criado_em).toLocaleString('pt-BR'):d[k])).join(';'))];
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+linhas.join('\r\n')],{type:'text/csv;charset=utf-8'}));
