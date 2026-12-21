@@ -1,66 +1,118 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Viagem ao LNCC – Inscrição</title><link rel="stylesheet" href="style.css">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050a14"><title>Viagem ao LNCC – Inscrição</title><link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>">
 </head><body>
-<header class="hero"><div class="in">
-  <span class="tag">LNCC · MCTI — Petrópolis/RJ</span>
-  <h1>Viagem ao <span>LNCC</span></h1>
-  <p>Laboratório Nacional de Computação Científica. Garanta sua vaga preenchendo os dados abaixo.</p>
-</div></header>
-<main><div class="card" id="card">
+<div class="prog"><div id="barra"></div></div>
+<div class="topo" id="topo"><span><b>Viagem ao LNCC</b><span class="some"> · inscrição</span></span>
+  <svg class="anel" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/>
+  <circle id="anel" cx="18" cy="18" r="15" fill="none" stroke="#9dd6f6" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2" transform="rotate(-90 18 18)" style="transition:stroke-dashoffset .6s"/>
+  <text id="pct" x="18" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#eaf2fb">0%</text></svg></div>
+
+<header class="hero">
+  <div class="foto"></div><canvas id="c3d" aria-hidden="true"></canvas>
+  <div class="in"><div class="txt">
+    <span class="tag surge d1"><i></i>LNCC · MCTI — Petrópolis/RJ</span>
+    <h1 class="surge d2">Viagem ao<br><span>LNCC</span></h1>
+    <p class="surge d3">Conheça o Laboratório Nacional de Computação Científica. Garanta sua vaga em menos de 2 minutos.</p>
+    <a href="#form" class="btn cta surge d4">Começar inscrição <span>→</span></a>
+    <div class="chips surge d5"><span class="chip">⏱ <b>2 min</b></span><span class="chip">🔒 <b>Dados protegidos</b></span><span class="chip">🎓 <b>3 cursos</b></span></div>
+  </div></div>
+  <div class="rolar" aria-hidden="true"></div>
+</header>
+
+<main id="form"><div class="card surge" id="card">
 <form id="f" novalidate>
-  <div class="sec">Seus dados</div>
-  <div class="grid">
-    <div class="full"><label for="nome">Nome completo</label><input id="nome" required autocomplete="name"></div>
-    <div><label for="matricula">Número de matrícula</label><input id="matricula" required inputmode="numeric"></div>
-    <div><label for="cpf">CPF</label><input id="cpf" required inputmode="numeric" placeholder="000.000.000-00" maxlength="14"></div>
-    <div class="full"><label>Curso</label><div class="cursos">
-      <input type="radio" name="curso" id="c1" value="Engenharia da Computação"><label for="c1">Eng. da Computação</label>
-      <input type="radio" name="curso" id="c2" value="Engenharia Elétrica"><label for="c2">Eng. Elétrica</label>
-      <input type="radio" name="curso" id="c3" value="BCET"><label for="c3">BCET</label>
-    </div></div>
-  </div>
-  <div class="sec">Dados bancários</div>
-  <div class="note"><span>💡</span><span>Antes de enviar, vale abrir o app do seu banco e conferir os dados com calma. O valor será depositado exatamente na conta informada, então um dígito trocado pode atrasar ou impedir o recebimento.</span></div>
-  <div class="grid" style="margin-top:16px">
-    <div class="full"><label for="banco">Banco</label><input id="banco" required placeholder="Ex.: Nubank, Banco do Brasil, Itaú…"></div>
-    <div><label for="agencia">Agência</label><input id="agencia" required inputmode="numeric"></div>
-    <div><label for="conta">Conta (com dígito)</label><input id="conta" required placeholder="12345-6"></div>
-    <div><label for="tipo">Tipo de conta</label><select id="tipo" required><option value="">Selecione</option><option>Corrente</option><option>Poupança</option><option>Pagamento</option></select></div>
-    <div><label for="pix">Chave PIX <span style="color:var(--muted);font-weight:400">(opcional)</span></label><input id="pix"></div>
-  </div>
-  <label class="check"><input type="checkbox" id="ok"> Conferi meus dados bancários e confirmo que estão corretos.</label>
-  <button class="wide" id="btn">Enviar inscrição</button>
-  <div class="msg" id="msg"></div>
+  <section class="bloco">
+    <div class="passo"><span class="n">01</span><h2>Seus dados<small>Para identificarmos você na lista</small></h2></div>
+    <div class="grid">
+      <div class="campo full"><input id="nome" placeholder="Como no documento" autocomplete="name"><label for="nome">Nome completo</label><span class="ok">✓</span></div>
+      <div class="campo"><input id="matricula" placeholder="Ex.: 2024100123" inputmode="numeric"><label for="matricula">Número de matrícula</label><span class="ok">✓</span></div>
+      <div class="campo"><input id="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14"><label for="cpf">CPF</label><span class="ok">✓</span></div>
+    </div>
+  </section>
+  <section class="bloco">
+    <div class="passo"><span class="n">02</span><h2>Seu curso<small>Escolha uma opção</small></h2></div>
+    <div class="cursos">
+      <input type="radio" name="curso" id="c1" value="Engenharia da Computação"><label for="c1"><span class="ic">💻</span>Engenharia da Computação</label>
+      <input type="radio" name="curso" id="c2" value="Engenharia Elétrica"><label for="c2"><span class="ic">⚡</span>Engenharia Elétrica</label>
+      <input type="radio" name="curso" id="c3" value="BCET"><label for="c3"><span class="ic">🔬</span>BCET</label>
+    </div>
+  </section>
+  <section class="bloco">
+    <div class="passo"><span class="n">03</span><h2>Dados bancários<small>Para receber o valor da viagem</small></h2></div>
+    <div class="note"><span class="ic">💡</span><span>Antes de enviar, vale abrir o app do seu banco e conferir os dados com calma. O valor será depositado exatamente na conta informada, então um dígito trocado pode atrasar ou impedir o recebimento.</span></div>
+    <div class="grid">
+      <div class="campo full"><input id="banco" placeholder="Ex.: Nubank, Banco do Brasil, Itaú…"><label for="banco">Banco</label><span class="ok">✓</span></div>
+      <div class="campo"><input id="agencia" placeholder="Ex.: 0001" inputmode="numeric"><label for="agencia">Agência</label><span class="ok">✓</span></div>
+      <div class="campo"><input id="conta" placeholder="Ex.: 12345-6"><label for="conta">Conta (com dígito)</label><span class="ok">✓</span></div>
+      <div class="campo"><select id="tipo"><option value=""></option><option>Corrente</option><option>Poupança</option><option>Pagamento</option></select><label for="tipo">Tipo de conta</label><span class="ok">✓</span></div>
+      <div class="campo"><input id="pix" placeholder="CPF, e-mail, celular…"><label for="pix">Chave PIX <span class="opc">(opcional)</span></label></div>
+    </div>
+    <label class="check"><input type="checkbox" id="ok"><span class="cx"></span><span>Conferi meus dados bancários e confirmo que estão corretos.</span></label>
+  </section>
+  <button class="wide" id="btn"><span id="btnt">Enviar inscrição</span></button>
 </form></div></main>
-<footer>Seus dados ficam protegidos e só a organização da viagem tem acesso. · <a href="/admin">Área da organização</a></footer>
+<div class="msg" id="msg" role="alert"></div>
+<footer>🔒 Seus dados ficam protegidos e só a organização da viagem tem acesso · <a href="/admin">Área da organização</a></footer>
+
 <script src="supabase.js"></script><script src="config.js"></script>
+<script type="module">
+import { iniciar3D } from './vendor/hero3d.js';
+try { iniciar3D(document.getElementById('c3d')); } catch(e) {}
+</script>
 <script>
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-$('cpf').addEventListener('input', e => {
-  let d = e.target.value.replace(/\D/g,'').slice(0,11);
-  e.target.value = d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
-});
+// animações de entrada
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold:.12 });
+document.querySelectorAll('.surge').forEach(el => io.observe(el));
+requestAnimationFrame(() => document.querySelectorAll('.hero .surge').forEach(el => el.classList.add('on')));
+// barra flutuante
+new IntersectionObserver(([e]) => $('topo').classList.toggle('on', !e.isIntersecting), { threshold:.15 }).observe(document.querySelector('.hero'));
+// máscara CPF
+$('cpf').addEventListener('input', e => { let d = e.target.value.replace(/\D/g,'').slice(0,11);
+  e.target.value = d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'); });
 function cpfValido(c){ if(!/^\d{11}$/.test(c)||/^(\d)\1+$/.test(c))return false;
   for(let t=9;t<11;t++){let s=0;for(let i=0;i<t;i++)s+=c[i]*(t+1-i);if(((s*10)%11)%10!=c[t])return false}return true}
-function erro(t){ $('msg').className='msg err'; $('msg').textContent=t; }
+const regras = { nome:v=>v.trim().length>=3, matricula:v=>v.trim().length>=3, cpf:v=>cpfValido(v.replace(/\D/g,'')),
+  banco:v=>v.trim().length>=2, agencia:v=>v.trim().length>=1, conta:v=>v.trim().length>=1, tipo:v=>!!v };
+function progresso(){
+  let ok = 0; for (const k in regras) { const v = regras[k]($(k).value); $(k).closest('.campo').classList.toggle('valido', v); if (v) ok++; }
+  if (document.querySelector('input[name=curso]:checked')) ok++; if ($('ok').checked) ok++;
+  const p = Math.round(ok / 9 * 100); $('barra').style.width = p + '%'; $('pct').textContent = p + '%'; $('anel').style.strokeDashoffset = 94.2 * (1 - p/100);
+}
+$('tipo').addEventListener('change', e => e.target.classList.toggle('tem', !!e.target.value));
+$('f').addEventListener('input', e => { e.target.closest('.campo')?.classList.remove('erro-campo'); progresso(); });
+$('f').addEventListener('change', progresso);
+let tm; function erro(t, campo){ clearTimeout(tm); tm=setTimeout(()=>$('msg').className='msg',5000); $('msg').className='msg'; void $('msg').offsetWidth; $('msg').className='msg err'; $('msg').textContent=t;
+  if (campo) { const c = $(campo).closest('.campo'); c?.classList.add('erro-campo'); $(campo).focus({preventScroll:true}); (c||$(campo)).scrollIntoView({behavior:'smooth',block:'center'}); } }
+function confete(){ const cores=['#9dd6f6','#4594d1','#ffffff','#005ea1','#d4eefc'];
+  for(let i=0;i<90;i++){ const c=document.createElement('i'); c.className='confete'; c.style.left=Math.random()*100+'vw'; c.style.background=cores[i%5];
+    c.style.setProperty('--x',(Math.random()*200-100)+'px'); c.style.setProperty('--r',(Math.random()*900)+'deg');
+    c.style.animationDuration=(2+Math.random()*2)+'s'; c.style.animationDelay=Math.random()*.4+'s'; document.body.appendChild(c); setTimeout(()=>c.remove(),4800); } }
 $('f').addEventListener('submit', async e => {
   e.preventDefault(); $('msg').className='msg';
-  const curso = document.querySelector('input[name=curso]:checked');
-  const cpf = $('cpf').value.replace(/\D/g,'');
+  const curso = document.querySelector('input[name=curso]:checked'); const cpf = $('cpf').value.replace(/\D/g,'');
   const d = { nome:$('nome').value.trim(), matricula:$('matricula').value.trim(), curso:curso&&curso.value, cpf,
     banco:$('banco').value.trim(), agencia:$('agencia').value.trim(), conta:$('conta').value.trim(),
     tipo_conta:$('tipo').value, pix:$('pix').value.trim()||null, confirmou:$('ok').checked };
-  if(!d.nome||!d.matricula||!d.banco||!d.agencia||!d.conta||!d.tipo_conta) return erro('Preencha todos os campos obrigatórios.');
-  if(!d.curso) return erro('Escolha o seu curso.');
-  if(!cpfValido(cpf)) return erro('Esse CPF parece inválido. Pode conferir?');
-  if(!d.confirmou) return erro('Marque a confirmação de que conferiu os dados bancários.');
-  $('btn').disabled = true; $('btn').textContent = 'Enviando…';
+  if (!regras.nome(d.nome)) return erro('Informe seu nome completo.', 'nome');
+  if (!regras.matricula(d.matricula)) return erro('Informe seu número de matrícula.', 'matricula');
+  if (!cpfValido(cpf)) return erro('Esse CPF parece inválido. Pode conferir?', 'cpf');
+  if (!d.curso) { document.querySelector('.cursos').scrollIntoView({behavior:'smooth',block:'center'}); return erro('Escolha o seu curso.'); }
+  if (!d.banco) return erro('Informe o seu banco.', 'banco');
+  if (!d.agencia) return erro('Informe a agência.', 'agencia');
+  if (!d.conta) return erro('Informe o número da conta.', 'conta');
+  if (!d.tipo_conta) return erro('Selecione o tipo de conta.', 'tipo');
+  if (!d.confirmou) return erro('Marque a confirmação de que conferiu os dados bancários.');
+  $('btn').disabled = true; $('btnt').innerHTML = '<span class="gira"></span>';
   const { error } = await sb.from('inscricoes').insert(d);
-  $('btn').disabled = false; $('btn').textContent = 'Enviar inscrição';
+  $('btn').disabled = false; $('btnt').textContent = 'Enviar inscrição';
   if (error) return erro(error.code==='23505' ? 'Já existe uma inscrição com essa matrícula ou CPF. Se precisar corrigir algo, fale com a organização.' : 'Não foi possível enviar agora. Tente novamente em instantes.');
-  $('card').innerHTML = '<div class="done"><div class="ic">🎉</div><h2>Inscrição enviada!</h2><p style="color:var(--muted)">Obrigado, '+d.nome.split(' ')[0].replace(/[<>&]/g,'')+'. Nos vemos no LNCC!</p></div>';
+  $('barra').style.width='100%'; $('pct').textContent='100%'; $('anel').style.strokeDashoffset=0;
+  const nome = d.nome.split(' ')[0].replace(/[<>&"']/g,'');
+  $('card').innerHTML = '<div class="done"><div class="selo"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04121f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>Inscrição confirmada!</h2><p>Obrigado, '+nome+'. Nos vemos no LNCC 🚌</p></div>';
+  $('card').scrollIntoView({behavior:'smooth',block:'center'}); confete();
 });
 </script></body></html>
