@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Organização – Viagem ao LNCC</title><link rel="stylesheet" href="style.css">
-<style>main{max-width:1100px;margin:40px auto}.login{max-width:420px;margin:60px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+<style>main.adm{max-width:1100px}.login{max-width:440px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:140px}.stat b{display:block;font-size:24px}
 .tbl{overflow:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f8fafc;font-size:12px;text-transform:uppercase;color:var(--muted)}
 .ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.link{background:none;color:var(--brand);padding:0;font-weight:600}</style></head><body>
-<main>
+<header class="hero hero-admin"><div class="in" style="max-width:1100px"><span class="tag">LNCC · MCTI — Petrópolis/RJ</span><h1>Área da <span>organização</span></h1><p>Viagem ao LNCC – acesso restrito</p></div></header>
+<main class="adm">
 <div class="card login" id="login">
-  <h2 style="margin-top:0">🔒 Área da organização</h2><p style="color:var(--muted)" id="sub">Entre com seu e-mail e senha.</p>
+  <h2 style="margin-top:0">🔒 Entrar</h2><p style="color:var(--muted)">Acesso exclusivo da organização.</p>
   <form id="lf"><label for="em">E-mail</label><input id="em" type="email" required autocomplete="username">
   <label for="pw" style="margin-top:14px">Senha</label><input id="pw" type="password" required minlength="8" autocomplete="current-password">
   <button class="wide" id="lb">Entrar</button></form>
-  <p style="text-align:center;font-size:14px"><button class="link" id="toggle">Primeiro acesso? Criar senha</button></p>
   <div class="msg" id="lm"></div>
 </div>
 <div class="card" id="painel" style="display:none">
@@ -24,18 +24,15 @@
 <script src="supabase.js"></script><script src="config.js"></script>
 <script>
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const $ = id => document.getElementById(id); let dados = [], criar = false;
+const $ = id => document.getElementById(id); let dados = [];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtCpf = c => c.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4');
 function msg(t,ok){ $('lm').className='msg err'; $('lm').style.background=ok?'#f0fdf4':''; $('lm').style.color=ok?'var(--ok)':''; $('lm').textContent=t; }
-$('toggle').onclick = () => { criar=!criar; $('lb').textContent=criar?'Criar senha':'Entrar'; $('toggle').textContent=criar?'Já tenho senha':'Primeiro acesso? Criar senha';
-  $('sub').textContent=criar?'Crie uma senha (mín. 8 caracteres). Você receberá um e-mail de confirmação.':'Entre com seu e-mail e senha.'; };
 $('lf').onsubmit = async e => { e.preventDefault(); $('lb').disabled=true;
   const cred = { email:$('em').value.trim().toLowerCase(), password:$('pw').value };
-  const { error } = criar ? await sb.auth.signUp({ ...cred, options:{ emailRedirectTo: location.origin + '/admin' } }) : await sb.auth.signInWithPassword(cred);
+  const { error } = await sb.auth.signInWithPassword(cred);
   $('lb').disabled=false;
-  if (error) return msg(criar ? 'Não foi possível criar a conta para este e-mail.' : 'E-mail ou senha incorretos.');
-  if (criar) return msg('Pronto! Confirme pelo link enviado ao seu e-mail e depois entre aqui.', true);
+  if (error) return msg('E-mail ou senha incorretos.');
   abrir(); };
 $('sair').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 async function abrir(){
